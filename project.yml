@@ -1,0 +1,52 @@
+name: AIUsage
+options:
+  bundleIdPrefix: com.gotoushuuhei
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    SWIFT_VERSION: "5.9"
+    ENABLE_HARDENED_RUNTIME: false
+targets:
+  AIUsage:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: AI Usage
+        LSUIElement: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gotoushuuhei.aiusage
+    dependencies:
+      - target: AIUsageWidget
+        embed: true
+  AIUsageWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Widget
+      - Shared
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.temporary-exception.files.home-relative-path.read-only:
+          - /Library/Application Support/AIUsageWidget/
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: AI Usage
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gotoushuuhei.aiusage.widget

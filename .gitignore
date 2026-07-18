@@ -1,0 +1,23 @@
+# Build
+build/
+*.app
+*.appex
+*.dSYM/
+
+# Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Secrets / local
+*.pem
+*.p12
+.env
+.env.*
